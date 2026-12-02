@@ -17,6 +17,6 @@
     <!-- Path to Bypass Charging sysfs node -->
     <string name="config_BypassChargePath" translatable="false">/sys/class/oplus_chg/battery/mmi_charging_enable</string>
 
-    <!-- Path to the OPlus charge speed level sysfs node (1..16) -->
+    <!-- Path to the OPlus charge speed cool_down sysfs node (0 = max, 1..22 = throttled) -->
     <string name="config_ChargeSpeedPath" translatable="false">/sys/class/oplus_chg/battery/cool_down</string>
 </resources>

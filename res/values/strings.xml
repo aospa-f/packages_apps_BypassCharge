@@ -23,9 +23,15 @@
 
     <!-- Charge speed -->
     <string name="charge_speed_title">Charge speed</string>
-    <string name="charge_speed_summary">Set the charging speed level from 1 to 16</string>
+    <string name="charge_speed_summary">Limit maximum wired charging power</string>
     <string name="charge_speed_summary_not_supported">Charge speed control is not supported by the kernel</string>
-    <string name="charge_speed_level">Level %d</string>
+    <string name="charge_speed_watts">%d W</string>
+    <string name="charge_speed_watts_max">%d W (Max)</string>
+    <string name="charge_speed_pill_max">Max</string>
+    <string name="charge_speed_limit_summary">Current limit: %d W</string>
+    <string name="charge_speed_max_summary">Max speed (up to %d W)</string>
+    <string name="charge_speed_min_label">10 W</string>
+    <string name="charge_speed_max_label">80 W</string>
     <string name="charge_speed_unavailable">Unavailable</string>
     <string name="charge_speed_failed">Could not set charge speed</string>
 </resources>

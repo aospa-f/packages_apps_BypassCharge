@@ -51,8 +51,8 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         } catch (Exception ignored) {}
         FileUtils.writeLine(mConfig.getBypassChargePath(), "1");
 
-        // Restore the saved charge-speed level (defaults to 8) on every boot.
-        ChargeSpeedConfig.applySavedLevel(context);
+        // Restore the saved charge-speed wattage preset on every boot.
+        ChargeSpeedConfig.applySavedStep(context);
 
         // Keep the adaptive refresh mode at the panel's 1 Hz idle rate.
         try {

@@ -15,13 +15,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/charge_speed_title">
 
-    <SeekBarPreference
-        android:key="charge_speed_level"
+    <com.android.settingslib.widget.SliderPreference
+        android:key="charge_speed_step"
         android:title="@string/charge_speed_title"
         android:summary="@string/charge_speed_summary"
-        android:defaultValue="8"
-        app:min="1"
-        android:max="16"
-        app:showSeekBarValue="true" />
+        android:defaultValue="2"
+        app:min="0"
+        android:max="5"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true"
+        app:updatesContinuously="false"
+        app:textStart="@string/charge_speed_min_label"
+        app:textEnd="@string/charge_speed_max_label" />
 
 </PreferenceScreen>

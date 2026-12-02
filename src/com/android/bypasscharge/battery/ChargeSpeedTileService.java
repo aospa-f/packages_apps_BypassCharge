@@ -16,18 +16,18 @@
 
 package com.android.bypasscharge.battery;
 
-import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.os.Build;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
 import com.android.bypasscharge.R;
 
 public class ChargeSpeedTileService extends TileService {
+
+    private boolean mListening;
 
     private final BroadcastReceiver mStateReceiver =
             new BroadcastReceiver() {
@@ -50,11 +50,10 @@ public class ChargeSpeedTileService extends TileService {
             tile.setState(Tile.STATE_UNAVAILABLE);
             tile.setSubtitle(getString(R.string.charge_speed_unavailable));
         } else {
-            tile.setState(Tile.STATE_INACTIVE);
-            tile.setSubtitle(
-                    getString(
-                            R.string.charge_speed_level,
-                            ChargeSpeedConfig.getCurrentLevel(this)));
+            int step = ChargeSpeedConfig.getCurrentStep(this);
+            tile.setState(
+                    ChargeSpeedConfig.isMaxStep(step) ? Tile.STATE_INACTIVE : Tile.STATE_ACTIVE);
+            tile.setSubtitle(ChargeSpeedConfig.formatStepTileSubtitle(this, step));
         }
         tile.updateTile();
     }
@@ -63,33 +62,34 @@ public class ChargeSpeedTileService extends TileService {
     public void onStartListening() {
         super.onStartListening();
         updateUI();
-        registerReceiver(mStateReceiver, new IntentFilter(ChargeSpeedConfig.ACTION_CHARGE_SPEED_CHANGED),
-                Context.RECEIVER_NOT_EXPORTED);
+        if (!mListening) {
+            registerReceiver(
+                    mStateReceiver,
+                    new IntentFilter(ChargeSpeedConfig.ACTION_CHARGE_SPEED_CHANGED),
+                    Context.RECEIVER_NOT_EXPORTED);
+            mListening = true;
+        }
     }
 
     @Override
     public void onStopListening() {
-        unregisterReceiver(mStateReceiver);
+        if (mListening) {
+            unregisterReceiver(mStateReceiver);
+            mListening = false;
+        }
         super.onStopListening();
     }
 
     @Override
     public void onClick() {
         super.onClick();
-
-        Intent intent = new Intent(this, ChargeSpeedActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        PendingIntent pendingIntent =
-                PendingIntent.getActivity(
-                        this,
-                        0,
-                        intent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            startActivityAndCollapse(pendingIntent);
-        } else {
-            startActivityAndCollapse(intent);
+        if (!ChargeSpeedConfig.isSupported(this)) {
+            updateUI();
+            return;
         }
+
+        int nextStep = (ChargeSpeedConfig.getCurrentStep(this) + 1) % ChargeSpeedConfig.STEP_COUNT;
+        ChargeSpeedConfig.setStep(this, nextStep);
+        updateUI();
     }
 }
